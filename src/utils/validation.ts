@@ -1,0 +1,28 @@
+// Petites fonctions de validation réutilisées par plusieurs controllers.
+
+// Transforme un id venant de l'URL (toujours du texte) en nombre entier positif.
+// Exemples attendus :  "12" -> 12   |   "abc" -> null   |   "0" -> null   |   "-3" -> null   |   "1.5" -> null
+// Le controller renverra 400 si le résultat est null.
+export function parseId(value: unknown): number | null {
+  // À FAIRE (mission 2) :
+  // 1. Si value n'est pas une chaîne de caractères -> null
+  // 2. Convertir avec Number(value)
+  // 3. Si ce n'est pas un entier (Number.isInteger) ou s'il est < 1 -> null
+  // 4. Sinon, renvoyer le nombre
+  throw new Error("Not implemented yet: parseId");
+}
+
+// Vérifie le corps d'une requête POST/PUT /api/movies.
+// Renvoie un message d'erreur (le controller répondra 400 avec ce message), ou null si tout est correct.
+export function validateMovieInput(body: Record<string, unknown> | undefined): string | null {
+  // À FAIRE (mission 8) : vérifier dans cet ordre et renvoyer le premier problème trouvé :
+  // - body absent                                       -> "No data provided."
+  // - title : chaîne non vide                            -> "title is required."
+  // - year : entier entre 1888 et 2100                   -> "year must be an integer between 1888 and 2100."
+  // - genres : tableau non vide de chaînes                -> "genres must be a non-empty array of strings."
+  // - durationMinutes : entier >= 1                      -> "durationMinutes must be a positive integer."
+  // - synopsis : chaîne (peut être vide)                 -> "synopsis must be a string."
+  // - posterUrl : chaîne (peut être vide)                -> "posterUrl must be a string."
+  // Astuce : typeof body.title === "string", Number.isInteger(body.year), Array.isArray(body.genres)
+  throw new Error("Not implemented yet: validateMovieInput");
+}
