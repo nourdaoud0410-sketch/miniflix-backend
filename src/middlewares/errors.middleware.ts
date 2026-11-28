@@ -6,6 +6,10 @@ export const notFoundHandler = (req: Request, res: Response, next: NextFunction)
   // À FAIRE (mission 1) : répondre 404 en JSON, par exemple
   // { message: "Route GET /api/nope not found." }   (utilisez req.method et req.originalUrl)
   // Pour l'instant, on laisse Express répondre avec sa page HTML par défaut :
+  res.status(404).json({
+    message:"route ${req.method}  ${req.originalUrl} not found"
+
+  })
   next();
 };
 
@@ -19,5 +23,16 @@ export const errorHandler = (err: Error, req: Request, res: Response, next: Next
   // - sinon : afficher l'erreur dans le terminal (console.error)
   //     -> 500 { message: "Internal server error." }
   // Pour l'instant, on laisse Express répondre avec sa page HTML par défaut :
+  if (err instanceof SyntaxError){
+    res.status(400).json({
+      message: "Invalid JSON body."
+    })
+  }else{ 
+    console.error(err);
+    res.status(500).json({
+        message: "Internal server error."
+    })
+  }
+
   next(err);
 };

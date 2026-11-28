@@ -6,10 +6,20 @@
 export function parseId(value: unknown): number | null {
   // À FAIRE (mission 2) :
   // 1. Si value n'est pas une chaîne de caractères -> null
+  if (typeof value!=="string"){
+    return null;
+  }
   // 2. Convertir avec Number(value)
+  let id=Number(value);
   // 3. Si ce n'est pas un entier (Number.isInteger) ou s'il est < 1 -> null
+  if (id<1 || !Number.isInteger(id)){
+      return null;
+  }
   // 4. Sinon, renvoyer le nombre
-  throw new Error("Not implemented yet: parseId");
+    return id;
+
+
+  
 }
 
 // Vérifie le corps d'une requête POST/PUT /api/movies.
