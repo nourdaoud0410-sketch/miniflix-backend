@@ -13,5 +13,46 @@ export const rateMovie = (req: Request, res: Response) => {
   // 4. l'utilisateur a déjà noté ce film                   -> 409 "You already rated this movie."
   // 5. sinon -> 201 { message: "Rating saved.", data: addRating(movie, user.id, value) }
   // L'utilisateur connecté : const user = getCurrentUser(res);
-  res.status(501).json({ message: "Not implemented yet: POST /api/movies/:id/ratings" });
+  const movieId = parseId(req.params.id);
+
+  // 1. Vérifier l'id
+  if (movieId === null) {
+    return res.status(400).json({
+      message: "Invalid movie id."
+    });
+  }
+
+  // 2. Vérifier si le film existe
+  const movie = findMovieById(movieId);
+
+  if (!movie) {
+    return res.status(404).json({
+      message: "Movie not found."
+    });
+  }
+
+  // 3. Vérifier la valeur de la note
+  const value = req.body?.value;
+
+  if (!Number.isInteger(value) || value < 1 || value > 5) {
+    return res.status(400).json({
+      message: "Rating value must be an integer between 1 and 5."
+    });
+  }
+
+  // Récupérer l'utilisateur connecté
+  const user = getCurrentUser(res);
+
+  // 4. Vérifier si l'utilisateur a déjà noté
+  if (hasUserRated(user.id, movieId)) {
+    return res.status(409).json({
+      message: "You already rated this movie."
+    });
+  }
+
+  // 5. Enregistrer la note
+  return res.status(201).json({
+    message: "Rating saved.",
+    data: addRating(movie, user.id, value)
+  });
 };

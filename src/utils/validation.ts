@@ -22,7 +22,7 @@ export function parseId(value: unknown): number | null {
   
 }
 
-// Vérifie le corps d'une requête POST/PUT /api/movies.
+// Vérifie le corps d'une requête POST/PUT /api/movies.a
 // Renvoie un message d'erreur (le controller répondra 400 avec ce message), ou null si tout est correct.
 export function validateMovieInput(body: Record<string, unknown> | undefined): string | null {
   // À FAIRE (mission 8) : vérifier dans cet ordre et renvoyer le premier problème trouvé :
@@ -34,5 +34,31 @@ export function validateMovieInput(body: Record<string, unknown> | undefined): s
   // - synopsis : chaîne (peut être vide)                 -> "synopsis must be a string."
   // - posterUrl : chaîne (peut être vide)                -> "posterUrl must be a string."
   // Astuce : typeof body.title === "string", Number.isInteger(body.year), Array.isArray(body.genres)
-  throw new Error("Not implemented yet: validateMovieInput");
+  if (!body) {
+    return "No data provided.";
+  }
+  if (typeof body.title !== "string" || body.title.trim() === "") {
+    return "title is required.";
+  }
+  if (!Number.isInteger(body.year) || (body.year as number) < 1888 || (body.year as number) > 2100) {
+    return "year must be an integer between 1888 and 2100.";
+  }
+  if (!Array.isArray(body.genres) || body.genres.length === 0) {
+    return "genres must be a non-empty array of strings.";
+  }
+  for (const genre of body.genres) {
+    if (typeof genre !== "string") {
+      return "genres must be a non-empty array of strings.";
+    }
+  }
+  if (!Number.isInteger(body.durationMinutes) || (body.durationMinutes as number) < 1) {
+    return "durationMinutes must be a positive integer.";
+  }
+  if (typeof body.synopsis !== "string") {
+    return "synopsis must be a string.";
+  }
+  if (typeof body.posterUrl !== "string") {
+    return "posterUrl must be a string.";
+  }
+  return null;
 }

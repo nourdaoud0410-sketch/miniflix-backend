@@ -54,6 +54,7 @@ export function searchMovies(filters: IMovieFilters): IMoviePage {
   } else if (filters.sort === "year") {
     films.sort((a, b) => b.year - a.year);
   } else if (filters.sort === "title") {
+    
     films.sort((a, b) => a.title.localeCompare(b.title));
   }
   // 4. Pagination : total = nombre de résultats ; items = slice((page - 1) * pageSize, page * pageSize)
@@ -70,14 +71,39 @@ export function searchMovies(filters: IMovieFilters): IMoviePage {
 // Crée un film : nouvel id (getNextMovieId), ratingAverage = 0, ratingCount = 0.
 export function insertMovie(input: IMovieInput): IMovie {
   // À FAIRE (mission 8) : construire le film, l'ajouter avec movies.push(...), le renvoyer.
-  throw new Error("Not implemented yet: insertMovie");
+  const movie: IMovie = {
+    id: getNextMovieId(),
+    title: input.title,
+    year: input.year,
+    genres: input.genres,
+    durationMinutes: input.durationMinutes,
+    synopsis: input.synopsis,
+    posterUrl: input.posterUrl,
+    ratingAverage: 0,
+    ratingCount: 0
+  };
+  movies.push(movie);
+  return movie;
 }
 
 // Remplace les champs modifiables d'un film existant. Renvoie le film mis à jour (ou undefined).
 export function replaceMovie(id: number, input: IMovieInput): IMovie | undefined {
   // À FAIRE (mission 8) : findIndex, puis movies[index] = { ...movies[index], ...input }
   // L'id, ratingAverage et ratingCount ne doivent PAS changer.
-  throw new Error("Not implemented yet: replaceMovie");
+  const index = movies.findIndex(movie => movie.id === id);
+  if (index === -1) {
+    return undefined;
+  }
+  movies[index] = {
+    ...movies[index],
+    title: input.title,
+    year: input.year,
+    genres: input.genres,
+    durationMinutes: input.durationMinutes,
+    synopsis: input.synopsis,
+    posterUrl: input.posterUrl
+  };
+  return movies[index];
 }
 
 // Supprime un film et renvoie le film supprimé (ou undefined s'il n'existe pas).
@@ -86,5 +112,21 @@ export function removeMovie(id: number): IMovie | undefined {
   // 1. findIndex, puis movies.splice(index, 1)   (rappel : impossible d'écrire "movies = movies.filter(...)")
   // 2. Bonus propreté : retirer aussi ses notes (ratings) et ses entrées dans les listes (lists).
   //    Astuce : parcourir le tableau à l'envers avec splice, pour ne pas sauter d'élément.
-  throw new Error("Not implemented yet: removeMovie");
+  const index = movies.findIndex(movie => movie.id === id);
+  if (index === -1) {
+    return undefined;
+  }
+  const deletedMovie = movies[index];
+  movies.splice(index, 1);
+  for (let i = ratings.length - 1; i >= 0; i--) {
+    if (ratings[i].movieId === id) {
+      ratings.splice(i, 1);
+    }
+  }
+  for (let i = lists.length - 1; i >= 0; i--) {
+    if (lists[i].movieId === id) {
+      lists.splice(i, 1);
+    }
+  }
+  return deletedMovie;
 }

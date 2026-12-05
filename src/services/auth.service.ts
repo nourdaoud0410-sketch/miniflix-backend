@@ -62,6 +62,8 @@ export function createSession(userId: number): string {
     userId
   });
   return token;
+
+  
 }
 
 // Retrouve l'utilisateur à qui appartient ce jeton (utilisé par requireAuth).
