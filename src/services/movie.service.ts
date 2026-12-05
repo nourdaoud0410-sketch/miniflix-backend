@@ -30,9 +30,9 @@ export function findAllGenres(): string[] {
 export function findMovieById(id: number): IMovie | undefined {
   // À FAIRE (mission 2) : utiliser movies.find(...)
   
-  return movies.find(movie => movie.id===id)
-  
+  return movies.find(movie => movie.id === id);
 }
+  
 
 // Recherche + filtre + tri + pagination.
 export function searchMovies(filters: IMovieFilters): IMoviePage {

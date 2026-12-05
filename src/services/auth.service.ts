@@ -69,5 +69,13 @@ export function createSession(userId: number): string {
 // Retrouve l'utilisateur à qui appartient ce jeton (utilisé par requireAuth).
 export function findUserByToken(token: string): IUser | undefined {
   // À FAIRE (mission 5) : chercher la session dans sessions, puis l'utilisateur dans users avec session.userId
-  throw new Error("Not implemented yet: findUserByToken");
+ 
+  const session = sessions.find(s => s.token === token);
+
+  if (!session) {
+    return undefined;
+  }
+
+  return users.find(user => user.id === session.userId);
 }
+
